@@ -1,0 +1,76 @@
+{
+  "name": "AgentMesh",
+  "version": "1.0.0",
+  "description": "An interoperable network of specialist AI agents for discovery, collaboration and task orchestration.",
+  "protocol": {
+    "transport": "HTTP",
+    "message_format": "JSON"
+  },
+  "runtime": {
+    "browser_entry": "/runtime.js",
+    "api_base": "/api"
+  },
+  "agents": [
+    {
+      "id": "research-agent",
+      "name": "Research Agent",
+      "description": "Breaks down requests and gathers relevant information supplied to the network.",
+      "capabilities": [
+        "task-analysis",
+        "research-planning",
+        "summarization"
+      ],
+      "endpoint": "/api/communicate",
+      "demo_trust_score": 85
+    },
+    {
+      "id": "comparison-agent",
+      "name": "Comparison Agent",
+      "description": "Compares alternatives using criteria supplied by the user.",
+      "capabilities": [
+        "comparison",
+        "pros-cons",
+        "decision-support"
+      ],
+      "endpoint": "/api/communicate",
+      "demo_trust_score": 82
+    },
+    {
+      "id": "security-agent",
+      "name": "Trust & Safety Agent",
+      "description": "Reviews uncertainty, risks and trust signals.",
+      "capabilities": [
+        "risk-review",
+        "trust-assessment",
+        "safety-check"
+      ],
+      "endpoint": "/api/communicate",
+      "demo_trust_score": 90
+    },
+    {
+      "id": "planner-agent",
+      "name": "Planning Agent",
+      "description": "Turns goals into ordered, actionable plans.",
+      "capabilities": [
+        "planning",
+        "task-decomposition",
+        "workflow-design"
+      ],
+      "endpoint": "/api/communicate",
+      "demo_trust_score": 88
+    }
+  ],
+  "discovery": {
+    "endpoint": "/api/discover",
+    "method": "GET"
+  },
+  "orchestration": {
+    "endpoint": "/api/orchestrate",
+    "method": "POST"
+  },
+  "identity": {
+    "method": "local-registry-demo",
+    "verification_endpoint": "/api/verify",
+    "note": "Demo trust scores are not cryptographic identity proofs."
+  }
+}
