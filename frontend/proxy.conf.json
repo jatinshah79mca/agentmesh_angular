@@ -1,0 +1,15 @@
+{
+  "/api": {
+    "target": "http://127.0.0.1:8000",
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/agent-network.json": {
+    "target": "http://localhost:8000",
+    "secure": false
+  },
+  "/runtime.js": {
+    "target": "http://localhost:8000",
+    "secure": false
+  }
+}
