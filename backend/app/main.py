@@ -41,6 +41,13 @@ class VerifyRequest(BaseModel):
 
 AGENTS = {agent["id"]: agent for agent in MANIFEST["agents"]}
 
+@app.get("/")
+async def root():
+    return {
+        "status": "success",
+        "message": "AgentMesh API is running"
+    }
+
 @app.get("/health")
 async def health():
     return {"status": "ok", "service": "AgentMesh"}
