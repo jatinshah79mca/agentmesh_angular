@@ -30,6 +30,7 @@ app = FastAPI(title="AgentMesh API", version="1.0.0")
 # )
 origins = [
     "https://agentmesh-angular-one.vercel.app",
+    "https://agentmesh-angular-gfqfm99lc-jds-83c9.vercel.app/",
     "https://agentmesh-angular.vercel.app",
     "http://localhost:4200",
     "http://127.0.0.1:4200",
