@@ -20,10 +20,29 @@ with MANIFEST_PATH.open("r", encoding="utf-8") as f:
     MANIFEST = json.load(f)
 
 app = FastAPI(title="AgentMesh API", version="1.0.0")
-origin = os.getenv("FRONTEND_ORIGIN", "http://localhost:5173")
+# origin = os.getenv("FRONTEND_ORIGIN", "http://localhost:5173")
+# app.add_middleware(
+#     CORSMiddleware,
+#     allow_origins=[origin, "http://127.0.0.1:5173"],
+#     allow_credentials=True,
+#     allow_methods=["*"],
+#     allow_headers=["*"],
+# )
+origins = [
+    "https://agentmesh-angular-one.vercel.app",
+    "https://agentmesh-angular.vercel.app",
+    "http://localhost:4200",
+    "http://127.0.0.1:4200",
+]
+
+frontend_origin = os.getenv("FRONTEND_ORIGIN")
+
+if frontend_origin:
+    origins.append(frontend_origin.rstrip("/"))
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[origin, "http://127.0.0.1:5173"],
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
