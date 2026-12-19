@@ -2,6 +2,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../environments/environment';
 
 export interface Agent {
   id: string;
@@ -29,8 +30,7 @@ export class AgentService {
   private http = inject(HttpClient);
 
   // Production FastAPI backend hosted on Render
- private readonly apiUrl =
-  'https://agentmesh-angular.onrender.com/api';
+ private readonly apiUrl = environment.apiUrl;
 
     discover(): Observable<{
     network: string;
@@ -41,7 +41,7 @@ export class AgentService {
         network: string;
         version: string;
         agents: Agent[];
-    }>(`${this.apiUrl}/discover`);
+    }>(`${this.apiUrl}/api/discover`);
     }
 
   communicate(agentId: string, message: string): Observable<AgentReply> {
