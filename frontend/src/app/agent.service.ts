@@ -29,14 +29,20 @@ export class AgentService {
   private http = inject(HttpClient);
 
   // Production FastAPI backend hosted on Render
-  private readonly apiUrl =
-    'https://agentmesh-angular.onrender.com';
+ private readonly apiUrl =
+  'https://agentmesh-angular.onrender.com/api';
 
-  discover(): Observable<{ network: string; agents: Agent[] }> {
+    discover(): Observable<{ network: string; agents: Agent[] }> {
     return this.http.get<{ network: string; agents: Agent[] }>(
-      `${this.apiUrl}/api/discover`
+        `${this.apiUrl}/discover`,
+        {
+        headers: {
+            'Cache-Control': 'no-cache',
+            'Pragma': 'no-cache'
+        }
+        }
     );
-  }
+    }
 
   communicate(agentId: string, message: string): Observable<AgentReply> {
     return this.http.post<AgentReply>(
