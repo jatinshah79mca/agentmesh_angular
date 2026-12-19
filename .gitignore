@@ -1,1 +1,19 @@
 node_modules/\n.dist/\ndist/\n.venv/\n__pycache__/\n.env\n
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Angular / Node
+node_modules/
+dist/
+
+# IDE
+.vscode/
+.idea/
