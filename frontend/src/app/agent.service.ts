@@ -1,8 +1,7 @@
 
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from '../environments/environment';
 
 export interface Agent {
   id: string;
@@ -29,35 +28,43 @@ export class AgentService {
 
   private http = inject(HttpClient);
 
-  // Production FastAPI backend hosted on Render
- private readonly apiUrl = environment.apiUrl;
+  private readonly apiUrl = '/api';
 
-    discover(): Observable<{
+  private readonly headers = new HttpHeaders({
+    'Cache-Control': 'no-cache',
+    'Pragma': 'no-cache'
+  });
+
+  discover(): Observable<{
     network: string;
     version: string;
     agents: Agent[];
-    }> {
+  }> {
     return this.http.get<{
-        network: string;
-        version: string;
-        agents: Agent[];
-    }>(`${this.apiUrl}/api/discover`);
-    }
+      network: string;
+      version: string;
+      agents: Agent[];
+    }>(`${this.apiUrl}/discover`, {
+      headers: this.headers
+    });
+  }
 
   communicate(agentId: string, message: string): Observable<AgentReply> {
     return this.http.post<AgentReply>(
-      `${this.apiUrl}/api/communicate`,
+      `${this.apiUrl}/communicate`,
       {
         agent_id: agentId,
         message
-      }
+      },
+      { headers: this.headers }
     );
   }
 
   orchestrate(task: string): Observable<WorkflowReply> {
     return this.http.post<WorkflowReply>(
-      `${this.apiUrl}/api/orchestrate`,
-      { task }
+      `${this.apiUrl}/orchestrate`,
+      { task },
+      { headers: this.headers }
     );
   }
 
@@ -71,8 +78,9 @@ export class AgentService {
       trust_score: number;
       reason: string;
     }>(
-      `${this.apiUrl}/api/verify`,
-      { agent_id: agentId }
+      `${this.apiUrl}/verify`,
+      { agent_id: agentId },
+      { headers: this.headers }
     );
   }
 }
